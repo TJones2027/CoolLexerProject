@@ -17,6 +17,6 @@ public class Assn extends Stmt {
 
     @Override
     public double eval(Environment env) throws EvalException {
-        return env.put(id.getLexeme(), expr.eval(env));
+        return env.assign(position, id.getLexeme(), expr.eval(env));
     }
 }

@@ -29,13 +29,14 @@ public class Rd extends Stmt {
         this.id = id;
     }
 
-    @Override
-    public double eval(Environment env) throws EvalException {
-        try {
-            double value = getScanner().nextDouble();
-            return env.put(id.getLexeme(), value);
-        } catch (NoSuchElementException e) {
-            throw new EvalException(position, "rd: no valid number to read");
-        }
+@Override
+public double eval(Environment env) throws EvalException {
+    try {
+        double value = getScanner().nextDouble();
+        return env.assign(position, id.getLexeme(), value);
+    } 
+    catch (NoSuchElementException e) {
+        throw new EvalException(position, "rd: no valid number to read");
     }
+}
 }

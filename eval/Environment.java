@@ -1,39 +1,69 @@
 package eval;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.Map;
 
 /**
- * A referencing environment for bindings
+ * A referencing environment: a stack of scope maps. The top of the
+ * stack is the current scope; the bottom is the program's outermost scope.
  */
 public class Environment {
 
-    private Map<String, Double> vars = new HashMap<>();
+    private Deque<Map<String, Double>> scopes = new ArrayDeque<>();
+
+    public Environment() {
+        scopes.push(new HashMap<>());
+    }
+
+    // Creates a new scope
+    public void enterScope() {
+        scopes.push(new HashMap<>());
+    }
+
+    // Destroys the current scope
+    public void exitScope() {
+        scopes.pop();
+    }
 
     /**
-     * Stores a value for a variable
-     *
-     * @param var the variable name
-     * @param val the value to store
-     * @return the value that was stored
+     * Declares a variable in the current scope only.
+     * @throws EvalException if it is already declared in the current scope
      */
-    public double put(String var, double val) {
-        vars.put(var, val);
+    public double declare(int pos, String var, double val) throws EvalException {
+        Map<String, Double> current = scopes.peek();
+        if (current.containsKey(var)) {
+            throw new EvalException(pos, "variable already declared: " + var);
+        }
+        current.put(var, val);
         return val;
     }
 
     /**
-     * Looks up the value of a variable.
-     *
-     * @param pos the position in the program, used for error reporting
-     * @param var the variable name
-     * @return the value stored for the variable
-     * @throws EvalException if the variable has not been assigned
+     * Assigns to the nearest scope that declares the variable.
+     * @throws EvalException if no scope declares it
+     */
+    public double assign(int pos, String var, double val) throws EvalException {
+        for (Map<String, Double> scope : scopes) {   // iterates top to bottom
+            if (scope.containsKey(var)) {
+                scope.put(var, val);
+                return val;
+            }
+        }
+        throw new EvalException(pos, "undeclared variable: " + var);
+    }
+
+    /**
+     * Looks up the nearest declaration of the variable.
+     * @throws EvalException if no scope declares it
      */
     public double get(int pos, String var) throws EvalException {
-        if (!vars.containsKey(var)) {
-            throw new EvalException(pos, "undefined variable: " + var);
+        for (Map<String, Double> scope : scopes) {
+            if (scope.containsKey(var)) {
+                return scope.get(var);
+            }
         }
-        return vars.get(var);
+        throw new EvalException(pos, "undeclared variable: " + var);
     }
 }

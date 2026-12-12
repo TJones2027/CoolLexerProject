@@ -14,6 +14,12 @@ public class Begin extends Stmt {
 
     @Override
     public double eval(Environment env) throws EvalException {
-        return block.eval(env);
+        env.enterScope();
+        try {
+            return block.eval(env);
+        } 
+        finally {
+            env.exitScope();
+        }
     }
 }

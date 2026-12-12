@@ -25,6 +25,9 @@ I felt after completing the other 2 parts a lot of this was just using info from
 ### Part 4
 This part was very similar to the last which made it a lot easier to implement. As well as some of the hints given in the IA part 4 document being very usefull in the context of what we did last time and how some of the items needed to be implemented this time. I didn't struggle with much this time, just in general the idea of rd and how to implement it as its own file as well as implementing it into the project as a whole
 
+### Part 5: Final
+Compared to other parts that we had done before this one felt simple but at the same time had its challenges. Particularly the time of year, I've had a lot of other things such as exams and other projects so i've had to put this off until the last minute. I think one of the harder issues was changing declaring a variable and seperating it from assigning it. As always using test to debug was pretty useful and helped a lot overall.
+
 ## Sources used
 
 https://docs.junit.org/current/user-guide/#running-tests-console-launcher

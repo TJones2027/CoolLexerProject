@@ -42,6 +42,7 @@ public class Lexer {
     s.add("do");
     s.add("begin");
     s.add("end");
+    s.add("var");
     }
 
     // defines letters available
